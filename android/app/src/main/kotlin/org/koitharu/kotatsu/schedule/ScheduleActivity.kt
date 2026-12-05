@@ -143,7 +143,7 @@ private fun AnimeSlayerTheme(content: @Composable () -> Unit) {
 
 // region navigation model
 
-internal enum class ShellDestination(
+enum class ShellDestination(
 	val label: String,
 	val listType: String?,
 ) {
@@ -165,7 +165,7 @@ internal enum class ShellDestination(
 }
 
 /** The sidebar exactly in the source app's order, with the same grouping. */
-internal val drawerGroups: List<List<ShellDestination>> = listOf(
+val drawerGroups: List<List<ShellDestination>> = listOf(
 	listOf(ShellDestination.Latest, ShellDestination.AnimeList, ShellDestination.Seasons),
 	listOf(ShellDestination.TopGlobal, ShellDestination.TopArabic),
 	listOf(
@@ -184,7 +184,7 @@ internal val drawerGroups: List<List<ShellDestination>> = listOf(
 
 // region models
 
-internal data class AnimeItem(
+data class AnimeItem(
 	val id: String,
 	val name: String,
 	val coverUrl: String?,
@@ -197,13 +197,13 @@ internal data class AnimeItem(
 	val episodeLabel: String?,
 )
 
-internal data class ScheduleDay(
+data class ScheduleDay(
 	val dayKey: String,
 	val label: String,
 	val items: List<AnimeItem>,
 )
 
-internal sealed interface ShellUiState {
+sealed interface ShellUiState {
 	data object Loading : ShellUiState
 	data class Error(val message: String) : ShellUiState
 	data object Placeholder : ShellUiState
