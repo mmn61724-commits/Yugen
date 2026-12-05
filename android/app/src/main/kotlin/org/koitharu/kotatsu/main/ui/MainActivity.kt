@@ -213,7 +213,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 			navigationDelegate.observeTitle().observe(this) { tv.text = it }
 		}
 
-		addMainOverflowMenuProvider(MainMenuProvider(viewModel))
+		addMainOverflowMenuProvider(MainMenuProvider(viewModel, this))
 
 		val exitCallback = ExitCallback(this, viewBinding.container)
 		onBackPressedDispatcher.addCallback(exitCallback)
