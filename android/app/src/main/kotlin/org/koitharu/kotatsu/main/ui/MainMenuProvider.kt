@@ -1,12 +1,18 @@
 package org.koitharu.kotatsu.main.ui
 
+import android.content.Context
+import android.content.Intent
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import androidx.core.view.MenuProvider
 import org.koitharu.kotatsu.R
+import org.koitharu.kotatsu.schedule.ScheduleActivity
 
-class MainMenuProvider(private val viewModel: MainViewModel) : MenuProvider {
+class MainMenuProvider(
+	private val viewModel: MainViewModel,
+	private val context: Context,
+) : MenuProvider {
 
 	override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
 		menuInflater.inflate(R.menu.opt_main, menu)
@@ -22,6 +28,12 @@ class MainMenuProvider(private val viewModel: MainViewModel) : MenuProvider {
 			viewModel.setIncognitoMode(!menuItem.isChecked)
 			true
 		}
+
+		R.id.action_schedule -> {
+			context.startActivity(Intent(context, ScheduleActivity::class.java))
+			true
+		}
+
 		else -> false
 	}
 }
