@@ -230,6 +230,7 @@
 			android:label="@string/downloads"
 			android:launchMode="singleTop" />
 		<activity android:name="org.koitharu.kotatsu.image.ui.ImageActivity" />
+		<activity android:name="org.koitharu.kotatsu.schedule.ScheduleActivity" />
 		<!-- Crash dialog: runs in ACRA's own process because the app process is dying -->
 		<activity
 			android:name="org.koitharu.kotatsu.core.ui.dialog.CrashDialogActivity"
