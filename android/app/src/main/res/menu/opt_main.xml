@@ -10,4 +10,10 @@
 		android:title="@string/incognito_mode"
 		app:showAsAction="never" />
 
+	<item
+		android:id="@+id/action_schedule"
+		android:icon="@drawable/ic_updated_selector"
+		android:title="الأنمي"
+		app:showAsAction="never" />
+
 </menu>
